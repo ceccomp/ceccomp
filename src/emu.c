@@ -89,12 +89,10 @@ assign_line (assign_line_t *line)
         return true;
       break;
     case LSH_TO:
-      *right = *right & 0x1f;
-      DO_OPERATE (<<=);
+      *left <<= (*right & 0x1f);
       break;
     case RSH_TO:
-      *right = *right & 0x1f;
-      DO_OPERATE (>>=);
+      *left >>= (*right & 0x1f);
       break;
     case AND_TO:
       DO_OPERATE (&=);
