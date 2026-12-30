@@ -96,6 +96,8 @@ check_filter (const filter *fptr, uint32_t pc, uint32_t flen)
   uint16_t code = f.code;
   uint32_t k = f.k;
 
+  mem_valid &= masks[pc];
+
   if (code > MAX_VALID_INSN || !insn_name_map[code])
     REPORT (NONE, FATAL, M_INVALID_OPERATION);
 
