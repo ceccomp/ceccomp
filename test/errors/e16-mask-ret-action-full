@@ -1,0 +1,9 @@
+Regression test for correct conversion when exporting c-macros
+CLI
+asm - -f c-macro
+STDIN
+return 0x50001
+return 0x80050001
+STDOUT
+BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | 0x1),
+BPF_STMT(BPF_RET | BPF_K, 0x80050001),

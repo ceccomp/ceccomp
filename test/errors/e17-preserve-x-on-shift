@@ -1,0 +1,27 @@
+Regression test for invalid in-place variable shift operation
+CLI
+emu - 0
+STDIN
+$A = 32
+$X = 0x105
+$A >>= $X
+if ($A == 1) goto next1
+return ERRNO(1)
+next1:
+$A = $X
+if ($A != 5) goto next2
+return KILL
+next2:
+return ALLOW
+STDOUT
+$A = 32
+$X = 0x105
+$A >>= $X
+if ($A == 1) goto next1
+return ERRNO(1)
+next1: 
+$A = $X
+if ($A != 5) goto next2
+return KILL
+next2: 
+return ALLOW
