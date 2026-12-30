@@ -75,10 +75,11 @@ def test_edge_cases(errns: SimpleNamespace, edgeid: str):
     _, stdout, stderr = run_process(
         [CECCOMP, *cli], stdin=stdin, is_binary=is_disasm,
     )
-    errns.stderr = stderr
     if is_disasm:
-        assert stdout.decode() == parsed.stdout
-    elif parsed.stdout.rstrip() == '$STANDARD_HELP':
+        stdout = stdout.decode()
+        stderr = stderr.decode()
+    errns.stderr = stderr
+    if parsed.stdout.rstrip() == '$STANDARD_HELP':
         assert stdout == STANDARD_HELP
     else:
         assert stdout == parsed.stdout
