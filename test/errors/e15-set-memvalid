@@ -1,0 +1,20 @@
+Test if ceccomp has correct memvalid track
+CLI
+disasm - -a x86_64
+STDIN
+00 00 00 00 00 00 00 00
+15 00 00 01 00 00 00 00
+60 00 00 00 00 00 00 00
+06 00 00 00 00 00 ff 7f
+STDOUT
+#Label  CODE  JT   JF      K
+#---------------------------------
+ L0001: 0x00 0x00 0x00 0x00000000 $A = 0x0
+ L0002: 0x15 0x00 0x01 0x00000000 if ($A != 0x0) goto L0004
+ L0003: 0x60 0x00 0x00 0x00000000 $A = $mem[0x0]
+ L0004: 0x06 0x00 0x00 0x7fff0000 return ALLOW
+#---------------------------------
+STDERR
+[WARN]: #3: Accessing uninitialized mem
+CODE:0x0060 JT:0x00 JF:0x00 K:0x00000000
+                            ^
