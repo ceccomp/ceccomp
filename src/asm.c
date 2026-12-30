@@ -371,7 +371,7 @@ c_macro_handle (filter *f, void *arg)
           fprintf (stdout, "BPF_STMT(%s, %s),\n", code_str, macro);
           return;
         }
-      switch (f->k & SECCOMP_RET_ACTION)
+      switch (f->k & SECCOMP_RET_ACTION_FULL)
         {
           // clang-format off
 #define DATAFUL_CASE(value) case value: macro = #value; break
